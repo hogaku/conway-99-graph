@@ -4,6 +4,7 @@
 [![|Aut(G)|](https://img.shields.io/badge/%7CAut(G)%7C-1-orange.svg)](#result)
 [![Verify](https://github.com/hogaku/conway-99-graph/actions/workflows/verify.yml/badge.svg)](https://github.com/hogaku/conway-99-graph/actions/workflows/verify.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-green.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25694853.svg)](https://doi.org/10.5281/zenodo.25694853)
 
 **3,811 / 4,950 on the Conway 99-graph partial-score benchmark (`|Aut| = 1`), above the 3,795 / 4,950 score reported by Thakkar & Severini.**
 
