@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "conway-99-graph: 3,811 / 4,950 on the Conway 99-graph partial-score benchmark"
+type: software
+authors:
+  - family-names: Ogawa
+    given-names: Kohei
+version: 1.0.0
+date-released: 2026-12-28
+license: MIT
+repository-code: "https://github.com/hogaku/conway-99-graph"
+abstract: >-
+  A 99-vertex graph with CAISc partial score 3,811 / 4,950 and trivial
+  automorphism group, above the 3,795 / 4,950 score reported by Thakkar and
+  Severini (arXiv:2608.11211v3), together with the Z/11 graph at 3,795, the
+  intermediate graphs of a five-step symmetry-breaking 2-switch tunnel,
+  and independent verification scripts. Conway's
+  99-graph problem remains open.
+keywords:
+  - Conway 99-graph
+  - strongly regular graph
+  - partial-score benchmark
+  - 2-switch

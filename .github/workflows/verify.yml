@@ -1,0 +1,24 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install nauty (dreadnaut)
+        run: sudo apt-get update && sudo apt-get install -y nauty
+      - name: Verify checksums, scores, automorphism groups, tunnel, quadratic formula, and 2-switch local optimality
+        env:
+          CONWAY_REQUIRE_NAUTY: "1"
+        run: |
+          command -v dreadnaut
+          ./verify/check.sh
