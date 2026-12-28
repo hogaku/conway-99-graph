@@ -31,7 +31,7 @@ else
 fi
 
 echo
-echo "== 2. Independent scores (verify_full99.py) =="
+echo "== 2. Independent scores, SE, triangles, 7K_2 and automorphisms (verify_full99.py) =="
 python3 - <<'PY'
 import json, os, subprocess, sys
 
@@ -39,22 +39,28 @@ sys.path.insert(0, "verify")
 import verify_full99 as vf
 
 expected = {
-    "results/aut1_3811.edges": dict(caisc=3811, caisc_pct=76.9899, mu_ok=3382),
-    "results/z11_3795.edges": dict(caisc=3795, caisc_pct=76.6667, mu_ok=3366),
-    "results/tunnel/tunnel_3783.edges": dict(caisc=3783, mu_ok=3354),
-    "results/tunnel/tunnel_3791.edges": dict(caisc=3791, mu_ok=3362),
-    "results/tunnel/tunnel_3799.edges": dict(caisc=3799, mu_ok=3370),
-    "results/tunnel/tunnel_3805.edges": dict(caisc=3805, mu_ok=3376),
+    "results/z11_k45_3960.edges": dict(caisc=3960, caisc_pct=80.0, lam_ok=539, mu_ok=3322, se=4334, triangles=374, k2_7=0),
+    "results/aut1_3924.edges": dict(caisc=3924, caisc_pct=79.2727, lam_ok=535, mu_ok=3290, se=4378, triangles=376, k2_7=0),
+    "results/aut1_3811.edges": dict(caisc=3811, caisc_pct=76.9899, mu_ok=3382, se=2840, triangles=385, k2_7=0),
+    "results/z11_3795.edges": dict(caisc=3795, caisc_pct=76.6667, mu_ok=3366, se=2860, triangles=385, k2_7=0),
+    "results/tunnel/tunnel_3783.edges": dict(caisc=3783, mu_ok=3354, se=2888, triangles=385, k2_7=0),
+    "results/tunnel/tunnel_3791.edges": dict(caisc=3791, mu_ok=3362, se=2876, triangles=385, k2_7=0),
+    "results/tunnel/tunnel_3799.edges": dict(caisc=3799, mu_ok=3370, se=2864, triangles=385, k2_7=0),
+    "results/tunnel/tunnel_3805.edges": dict(caisc=3805, mu_ok=3376, se=2852, triangles=385, k2_7=0),
+    "results/z3xz3_3ij_se2322.edges": dict(caisc=3393, caisc_pct=68.5455, lam_ok=558, mu_ok=2736, se=2322, triangles=246, k2_7=9),
 }
 structural = dict(n=99, edges=693, deg_viol=0, caisc_total=4950, pairs_total=4851,
                   lam_ok=330, lam_total=693, mu_total=4158, verifier_ok=False)
 aut_expected = {
+    "results/z11_k45_3960.edges": (44, "N45c7042a-72ff29d7-6f36755b"),
+    "results/aut1_3924.edges": (1, "N7e180014-328c9ab7-436c396f"),
     "results/aut1_3811.edges": (1, "N4628139-69cf4efa-75fa3648"),
     "results/z11_3795.edges": (11, "N36bfcedc-7c9b2caa-509aed8d"),
     "results/tunnel/tunnel_3783.edges": (1, "N347f7030-609b78e3-2ce41ffd"),
     "results/tunnel/tunnel_3791.edges": (1, "N78f5df04-56214dc8-58757e4f"),
     "results/tunnel/tunnel_3799.edges": (1, "N77ca0616-62f409ed-6f5a0d26"),
     "results/tunnel/tunnel_3805.edges": (1, "N2f01c27e-380a0c8d-1e970e77"),
+    "results/z3xz3_3ij_se2322.edges": (9, "N7220b738-1f199f37-337d02dc"),
 }
 require_nauty = os.environ.get("CONWAY_REQUIRE_NAUTY") == "1"
 bad = 0
@@ -89,28 +95,9 @@ for path, want in expected.items():
         aut = "|Aut|=SKIPPED (dreadnaut unavailable)"
     status = "PASS" if not errs else "FAIL"
     bad += bool(errs)
-    print(f"  {status}  {path}: n={got['n']} CAISc={got['caisc']}/{got['caisc_total']} deg_viol={got['deg_viol']} edges={got['edges']} lam_ok={got['lam_ok']} mu_ok={got['mu_ok']} pairs_ok={got['pairs_ok']} {aut}")
+    print(f"  {status}  {path}: n={got['n']} CAISc={got['caisc']}/{got['caisc_total']} ({got['caisc_pct']}%) deg_viol={got['deg_viol']} edges={got['edges']} lam_ok={got['lam_ok']} mu_ok={got['mu_ok']} pairs_ok={got['pairs_ok']} SE={got.get('se')} triangles={got.get('triangles')} 7K2={got.get('k2_7')} {aut}")
     for e in errs:
         print("        " + e)
-
-def adjacency(path):
-    adj = [set() for _ in range(99)]
-    with open(path, encoding="ascii") as f:
-        for u, v in vf.parse_edge_lines(f.read().splitlines(), path, 99):
-            adj[u].add(v); adj[v].add(u)
-    return adj
-
-adj = adjacency("results/aut1_3811.edges")
-t = sum(1 for a in range(99) for b in adj[a] if b > a for c in adj[a] & adj[b] if c > b)
-print(("  PASS  " if t == 385 else "  FAIL  ") + f"results/aut1_3811.edges: triangles={t} (expected 385)")
-bad += t != 385
-
-# A vertex v has a neighbourhood inducing 7K_2 iff it has 14 neighbours and each
-# neighbour of v is adjacent to exactly one other neighbour of v.
-k2 = sum(1 for v in range(99)
-         if len(adj[v]) == 14 and all(len(adj[u] & adj[v]) == 1 for u in adj[v]))
-print(("  PASS  " if k2 == 0 else "  FAIL  ") + f"results/aut1_3811.edges: vertices whose neighbourhood induces 7K_2: {k2} (expected 0)")
-bad += k2 != 0
 
 if skipped and not bad:
     print(f"  NOTE  |Aut(G)| and canonical hashes were NOT checked for {skipped} graph(s) because dreadnaut is unavailable")
@@ -149,6 +136,42 @@ expect_line "$TMP/enum2.txt" "min_dU=12 (best 1-step neighbour CAISc=3783, reach
 expect_line "$TMP/enum2.txt" "improving moves (dU<0): 0 | tied moves (dU=0): 0" "expected no improving or tied neighbour of the 3795 graph"
 expect_line "$TMP/enum2.txt" "delta cross-check mismatches: 0" "delta cross-check mismatch"
 echo "  PASS  every first 2-switch from 3,795 loses at least 12 (350,702 legal moves, best neighbour 3,783)"
+
+"$TMP/exact_2switch_enum" results/z11_k45_3960.edges > "$TMP/enum3.txt"
+cat "$TMP/enum3.txt"
+expect_line "$TMP/enum3.txt" "Loaded results/z11_k45_3960.edges CAISc=3960/4950 (unsat=990, edges=693, deg_viol=0)" "3960 score not confirmed by enumerator"
+expect_line "$TMP/enum3.txt" "legal 2-switches: 351439" "expected 351439 legal 2-switches of the 3960 graph"
+expect_line "$TMP/enum3.txt" "min_dU=36 (best 1-step neighbour CAISc=3924, reached by 88 moves)" "unexpected 3960 neighbourhood"
+expect_line "$TMP/enum3.txt" "improving moves (dU<0): 0 | tied moves (dU=0): 0" "expected no improving or tied neighbour of the 3960 graph"
+expect_line "$TMP/enum3.txt" "delta cross-check mismatches: 0" "delta cross-check mismatch"
+expect_line "$TMP/enum3.txt" "strict 1-step 2-switch local optimum: yes" "expected strict local optimum of the 3960 graph"
+echo "  PASS  3,960 is a strict 1-step 2-switch local optimum (351,439 legal moves, best neighbour 3,924, reached by 88 moves)"
+
+python3 - <<'PY'
+import sys
+sys.path.insert(0, "verify")
+import verify_full99 as vf
+
+def edges(path):
+    with open(path, encoding="ascii") as f:
+        return set(vf.parse_edge_lines(f.read().splitlines(), path, 99))
+
+a = edges("results/z11_k45_3960.edges")
+b = edges("results/aut1_3924.edges")
+removed, added = sorted(a - b), sorted(b - a)
+ok = removed == [(13, 78), (82, 87)] and added == [(13, 82), (78, 87)]
+verts = sorted({v for e in removed + added for v in e})
+switch = ok and verts == [13, 78, 82, 87] and not ({(13, 82), (78, 87)} & a) and {(13, 78), (82, 87)} <= a
+print(("  PASS  " if switch else "  FAIL  ") + f"results/aut1_3924.edges is the 3,960 graph after one 2-switch: removed {removed}, added {added}")
+sys.exit(0 if switch else 1)
+PY
+
+echo
+echo "== 5. Z/11 K_{4,5} constant-d* exact optimality (verify_z11_k45_optimality.py) =="
+# The CP-SAT step needs OR-Tools, which is optional. Without OR-Tools the
+# combinatorial checks still run and the CP-SAT step is reported as skipped,
+# unless CONWAY_REQUIRE_CPSAT=1.
+python3 verify/verify_z11_k45_optimality.py results/z11_k45_3960.edges
 
 echo
 echo "ALL CHECKS PASSED"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent CPU verifier of the CAISc partial score, plus the nauty/dreadnaut automorphism order and canonical hash, for 99-vertex graphs.
+"""Independent CPU verifier of the CAISc partial score, the squared error SE, the triangle count and the number of vertices whose neighbourhood induces 7K_2, plus the nauty/dreadnaut automorphism order and canonical hash, for 99-vertex graphs.
 
 Standalone: Python 3 standard library only.
 Usage: python3 verify/verify_full99.py <graph.edges> [...]
@@ -205,13 +205,27 @@ def verify_file(path: str, n: int = 99, k: int = 14, lam: int = 1, mu: int = 2):
     pairs_tot = lam_tot + mu_tot
     caisc = (n - deg_viol) + pairs_ok
     caisc_tot = n + pairs_tot
+    # Squared error over unordered pairs: sum (cn(u, v) - target(u, v))^2, where
+    # target is 1 for adjacent pairs and 2 for non-adjacent pairs.
+    se = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            common = sum(1 for w in range(n) if adj[i][w] and adj[j][w])
+            se += (common - (1 if adj[i][j] else 2)) ** 2
+    nbrs = [set(j for j in range(n) if adj[i][j]) for i in range(n)]
+    triangles = sum(1 for a in range(n) for b in nbrs[a] if b > a for c in nbrs[a] & nbrs[b] if c > b)
+    # A vertex has a neighbourhood inducing 7K_2 iff it has 14 neighbours and each
+    # neighbour is adjacent to exactly one other neighbour.
+    k2_7 = sum(1 for v in range(n)
+               if len(nbrs[v]) == 14 and all(len(nbrs[u] & nbrs[v]) == 1 for u in nbrs[v]))
     nauty = nauty_aut_and_canon(adj)
     return {
         "file": path, "n": n, "edges": res["edges"],
         "caisc": caisc, "caisc_total": caisc_tot, "caisc_pct": round(100.0 * caisc / caisc_tot, 4),
         "deg_viol": deg_viol, "pairs_ok": pairs_ok, "pairs_total": pairs_tot,
         "lam_ok": lam_ok, "lam_total": lam_tot, "mu_ok": mu_ok, "mu_total": mu_tot,
-        "verifier_ok": res["ok"], "aut_size": nauty["aut_size"], "canon_hash": nauty["canon_hash"],
+        "verifier_ok": res["ok"], "se": se, "triangles": triangles, "k2_7": k2_7,
+        "aut_size": nauty["aut_size"], "canon_hash": nauty["canon_hash"],
     }
 
 def main(argv):

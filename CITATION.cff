@@ -1,24 +1,36 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "conway-99-graph: 3,811 / 4,950 on the Conway 99-graph partial-score benchmark"
+title: "conway-99-graph: 3,960 / 4,950 on the Conway 99-graph partial-score benchmark"
 type: software
 authors:
   - family-names: Ogawa
     given-names: Kohei
-version: 1.0.0
-doi: 10.5281/zenodo.25694853
+version: 1.1.0
+doi: 10.5281/zenodo.25694852
 date-released: 2026-12-28
 license: MIT
 repository-code: "https://github.com/hogaku/conway-99-graph"
 abstract: >-
-  A 99-vertex graph with CAISc partial score 3,811 / 4,950 and trivial
-  automorphism group, above the 3,795 / 4,950 score reported by Thakkar and
-  Severini (arXiv:2608.11211v3), together with the Z/11 graph at 3,795, the
-  intermediate graphs of a five-step symmetry-breaking 2-switch tunnel,
-  and independent verification scripts. Conway's
-  99-graph problem remains open.
+  A 99-vertex graph with CAISc partial score 3,960 / 4,950 and
+  automorphism group of order 44, a 99-vertex graph with CAISc partial
+  score 3,924 / 4,950 and trivial automorphism group, and a 99-vertex
+  graph with squared error 2,322, together with the v1.0.0 graphs at
+  3,811 (|Aut| = 1) and 3,795 (Z/11), the intermediate graphs of a
+  five-step symmetry-breaking 2-switch tunnel, and independent
+  verification scripts, including an exact optimality check for the
+  constant-d* complementary-circulant Z/11 K_{4,5} family. The concept
+  DOI 10.5281/zenodo.25694852 resolves to the latest version; version
+  v1.0.0 is archived as 10.5281/zenodo.25694853. Conway's 99-graph
+  problem remains open.
 keywords:
   - Conway 99-graph
   - strongly regular graph
   - partial-score benchmark
   - 2-switch
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25694852
+    description: "Concept DOI for all versions"
+  - type: doi
+    value: 10.5281/zenodo.25694853
+    description: "Version DOI for v1.0.0"
