@@ -6,7 +6,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-green.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25694852.svg)](https://doi.org/10.5281/zenodo.25694852)
 
-**3,960 / 4,950 on the Conway 99-graph partial-score benchmark (`|Aut| = 44`), and 3,924 / 4,950 with trivial automorphism group, above the 3,795 / 4,950 score reported by Thakkar & Severini.**
+**Verified 99-vertex witnesses for the CAISc partial-score benchmark, and an exact optimality result for 3,960 / 4,950 inside the constant-`d*` complementary-circulant `Z/11` `K_{4,5}` family. These scores are not records; see [Baselines and status](#baselines-and-status).**
 
 Conway's 99-graph problem asks whether a strongly regular graph `srg(99, 14, 1, 2)` exists. **The problem remains open, and this repository does not solve it.** It concerns the `CAISc` partial-score benchmark used by Thakkar & Severini, where a 99-vertex graph scores
 
@@ -16,16 +16,37 @@ Conway's 99-graph problem asks whether a strongly regular graph `srg(99, 14, 1, 
 
 out of `99 + 4,851 = 4,950`. Adjacent pairs should have exactly 1 common neighbour (`lambda = 1`), non-adjacent pairs exactly 2 (`mu = 2`). A score of 4,950 is exactly a Conway 99-graph.
 
+## Baselines and status
+
+**The scores in this repository are not records, and they are not claimed to be the best known scores for this benchmark, including among 14-regular graphs.** Earlier versions of this README compared them with the 3,795 / 4,950 graph of Thakkar & Severini and described 3,960 as the highest verified partial score we were aware of. Those comparisons and that description are withdrawn.
+
+Two simple rook graphs give the following baselines. In a rook graph the vertices are the cells of a grid, and two distinct cells are adjacent exactly when they share a row or a column.
+
+| Baseline | CAISc / 4,950 | Degree-14 vertices | `lam_ok` | `mu_ok` |
+| --- | ---: | ---: | ---: | ---: |
+| 9 x 11 rook graph | 3,960 (80.00%) | 0 | 0 | 3,960 |
+| 10 x 10 rook graph with one vertex deleted | 3,888 (78.55%) | 0 | 0 | 3,888 |
+| `results/z11_k45_3960.edges` (this repository) | 3,960 (80.00%) | 99 | 539 | 3,322 |
+
+- The 9 x 11 rook graph scores exactly **3,960 / 4,950**, the same as the highest score among the witnesses here. It has no vertex of degree 14 and does not resemble an `srg(99, 14, 1, 2)`.
+- The 10 x 10 rook graph with one vertex deleted scores **3,888 / 4,950**. Thakkar & Severini state this in Section 2.1 of [arXiv:2608.11211v3](https://arxiv.org/abs/2608.11211v3) and note that it is above every graph reported in their paper. The v1.0.0 score of 3,811 is below 3,888.
+
+[`verify/rook_baselines.py`](verify/rook_baselines.py) builds both rook graphs and scores them with [`verify/verify_full99.py`](verify/verify_full99.py). It is run by `./verify/check.sh`.
+
+The witnesses that are invariant under a group of order 11 (`z11_k45_3960`, `z11_3795`) have an automorphism of order 11. Thakkar & Severini state that a graph with an automorphism of order 11 cannot be an `srg(99, 14, 1, 2)` (Sections 3 and 4, citing Behbahani and Lam). These witnesses are therefore not candidates for the solution.
+
+What this repository does contain is a set of verified witnesses, with their scores, automorphism orders and canonical hashes, and an exact optimality result inside one specific symmetric family: within the 50 constant-`d*` complementary-circulant `Z/11` `K_{4,5}` families, no graph scores more than 3,960. Conway's 99-graph problem remains open.
+
 ## Result
 
 | | Thakkar & Severini, [arXiv:2608.11211v3](https://arxiv.org/abs/2608.11211v3) (Nov 2026), Table 1 and §3 | This repository, v1.0.0 | This repository, v1.1.0 |
 | --- | ---: | ---: | ---: |
-| Best reported partial score | 3,795 / 4,950 (76.67%) | 3,811 / 4,950 (76.99%) | **3,960 / 4,950 (80.00%)** |
+| Score of the `Z/11` graph reported in the paper | 3,795 / 4,950 (76.67%) | 3,811 / 4,950 (76.99%) | **3,960 / 4,950 (80.00%)** |
 | `\|Aut(G)\|` of that graph | not stated in Table 1 | 1 | **44** |
-| Best score with `\|Aut(G)\| = 1` | 3,699 / 4,950 (Bouchet, §3) | 3,811 / 4,950 | **3,924 / 4,950 (79.27%)** |
+| Score of a graph with `\|Aut(G)\| = 1` reported in the paper | 3,699 / 4,950 (Bouchet, §3) | 3,811 / 4,950 | **3,924 / 4,950 (79.27%)** |
 | `Z/11` graph | 3,795 / 4,950 | 3,795 / 4,950 (`\|Aut\| = 11`) | 3,960 / 4,950 (`\|Aut\| = 44`) |
 
-Version 1.1.0 adds three witnesses. [`results/z11_k45_3960.edges`](results/z11_k45_3960.edges) scores **3,960 / 4,950**, which exceeds the 3,811 graph of v1.0.0 by **+149** and the reported 3,795 by **+165**. [`results/aut1_3924.edges`](results/aut1_3924.edges) scores **3,924 / 4,950** with `|Aut(G)| = 1`, which exceeds the v1.0.0 graph with trivial automorphism group by **+113**. [`results/z3xz3_3ij_se2322.edges`](results/z3xz3_3ij_se2322.edges) scores only 3,393 / 4,950, but it has the smallest squared error `SE = 2,322` among the graphs here. As of December 28, 2026, 3,960 is the highest verified partial score we are aware of for this benchmark. These are comparisons with scores reported in the literature, not a claim of an officially certified leaderboard standing.
+Version 1.1.0 adds three witnesses. [`results/z11_k45_3960.edges`](results/z11_k45_3960.edges) scores **3,960 / 4,950**, which is 149 more than the 3,811 graph of v1.0.0. This is a comparison between graphs in this repository only; it is not a record (see [Baselines and status](#baselines-and-status)). [`results/aut1_3924.edges`](results/aut1_3924.edges) scores **3,924 / 4,950** with `|Aut(G)| = 1`, which is 113 more than the v1.0.0 graph with trivial automorphism group. [`results/z3xz3_3ij_se2322.edges`](results/z3xz3_3ij_se2322.edges) scores only 3,393 / 4,950, but it has the smallest squared error `SE = 2,322` among the graphs here. None of these scores is a record or a best known score.
 
 ### What is claimed, and what is not
 
@@ -62,7 +83,7 @@ Edge-list format: one edge per line, exactly two integer endpoints `u v` with `0
 ./verify/check.sh
 ~~~
 
-This checks `SHA256SUMS`, re-scores all nine graphs with [`verify/verify_full99.py`](verify/verify_full99.py) (including `SE`, the triangle count and the `7K_2` count), checks the tunnel and the quadratic formula with [`verify/verify_quadratic.py`](verify/verify_quadratic.py), compiles and runs [`verify/exact_2switch_enum.cpp`](verify/exact_2switch_enum.cpp), and runs [`verify/verify_z11_k45_optimality.py`](verify/verify_z11_k45_optimality.py). It ends with `ALL CHECKS PASSED`.
+This checks `SHA256SUMS`, re-scores all nine graphs with [`verify/verify_full99.py`](verify/verify_full99.py) (including `SE`, the triangle count and the `7K_2` count), checks the tunnel and the quadratic formula with [`verify/verify_quadratic.py`](verify/verify_quadratic.py), compiles and runs [`verify/exact_2switch_enum.cpp`](verify/exact_2switch_enum.cpp), runs [`verify/verify_z11_k45_optimality.py`](verify/verify_z11_k45_optimality.py), and scores the two rook-graph baselines with [`verify/rook_baselines.py`](verify/rook_baselines.py). It ends with `ALL CHECKS PASSED`.
 
 To score one graph directly:
 
@@ -193,12 +214,12 @@ The same enumerator shows that the 3,960 graph has **351,439** legal 2-switches,
 ## Layout
 
 - `results/`: the 3,960, 3,924, 3,811 and 3,393 graphs, the `Z/11` 3,795 graph, and the four intermediate tunnel graphs
-- `verify/`: independent score checker, tunnel and quadratic checker, exhaustive 2-switch enumerator, `Z/11` `K_{4,5}` optimality checker, and `check.sh`
+- `verify/`: independent score checker, tunnel and quadratic checker, exhaustive 2-switch enumerator, `Z/11` `K_{4,5}` optimality checker, rook-graph baseline scorer, and `check.sh`
 - `SHA256SUMS`: checksums of every file under `results/`
 
 ## References
 
-- Aalok Thakkar and Simone Severini, *A Forced-Structure Reduction and Verifiable Bounds for Conway's 99-Graph*, arXiv:2608.11211v3 (November 2026). https://arxiv.org/abs/2608.11211v3. Table 1 reports 76.67%. Section 3 gives the exact score of 3,795 / 4,950 and reports Adrien Bouchet's 3,699 / 4,950 graph with trivial automorphism group.
+- Aalok Thakkar and Simone Severini, *A Forced-Structure Reduction and Verifiable Bounds for Conway's 99-Graph*, arXiv:2608.11211v3 (November 2026). https://arxiv.org/abs/2608.11211v3. Table 1 reports 76.67%. Section 2.1 gives the 3,888 / 4,950 score of the 10 x 10 rook graph with one vertex deleted. Section 3 gives the exact score of 3,795 / 4,950 and reports Adrien Bouchet's 3,699 / 4,950 graph with trivial automorphism group.
 - Patrick G. Cesarz and Andrew J. Woldar, *On the automorphism group of a putative Conway 99-graph*, arXiv:2308.02978. https://arxiv.org/abs/2308.02978
 - Ali Keramatipour, *Approaching the Conway-99 problem using SAT solvers*, arXiv:2604.23037. https://arxiv.org/abs/2604.23037
 - CAISc 2026, *Conway's 99-Graph*, verifiable-problems benchmark. https://caisc2026.github.io/verifiable-problems/?problem=conways-99-graph

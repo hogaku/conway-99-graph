@@ -174,4 +174,10 @@ echo "== 5. Z/11 K_{4,5} constant-d* exact optimality (verify_z11_k45_optimality
 python3 verify/verify_z11_k45_optimality.py results/z11_k45_3960.edges
 
 echo
+echo "== 6. Rook-graph baselines (rook_baselines.py) =="
+# Two simple rook graphs scored with verify_full99.py: the 9 x 11 rook graph
+# (3,960) and the 10 x 10 rook graph with one vertex deleted (3,888).
+python3 verify/rook_baselines.py
+
+echo
 echo "ALL CHECKS PASSED"

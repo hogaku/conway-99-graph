@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "conway-99-graph: 3,960 / 4,950 on the Conway 99-graph partial-score benchmark"
+title: "conway-99-graph: verified witnesses for the Conway 99-graph partial-score benchmark"
 type: software
 authors:
   - family-names: Ogawa
