@@ -214,7 +214,7 @@ The same enumerator shows that the 3,960 graph has **351,439** legal 2-switches,
 ## Layout
 
 - `results/`: the 3,960, 3,924, 3,811 and 3,393 graphs, the `Z/11` 3,795 graph, and the four intermediate tunnel graphs
-- `verify/`: independent score checker, tunnel and quadratic checker, exhaustive 2-switch enumerator, `Z/11` `K_{4,5}` optimality checker, rook-graph baseline scorer, and `check.sh`
+- `verify/`: separately implemented score checker, tunnel and quadratic checker, exhaustive 2-switch enumerator, `Z/11` `K_{4,5}` optimality checker, rook-graph baseline scorer, and `check.sh`
 - `SHA256SUMS`: checksums of every file under `results/`
 
 ## References
@@ -229,7 +229,8 @@ The same enumerator shows that the 3,960 graph has **351,439** legal 2-switches,
 
 - Concept DOI (all versions): [10.5281/zenodo.25694852](https://doi.org/10.5281/zenodo.25694852)
 - Version v1.0.0 DOI: [10.5281/zenodo.25694853](https://doi.org/10.5281/zenodo.25694853)
-- Version v1.1.0: the version DOI is assigned by Zenodo when this release is archived.
+- Version v1.1.0 DOI: [10.5281/zenodo.25720847](https://doi.org/10.5281/zenodo.25720847)
+- Version v1.1.1 DOI: [10.5281/zenodo.25744611](https://doi.org/10.5281/zenodo.25744611)
 
 ## License
 
